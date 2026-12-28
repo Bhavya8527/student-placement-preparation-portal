@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}
+{% block content %}
+<p class="eyebrow">STUDENT DASHBOARD</p><h1>Hello, {{ session.get('student_name') }} 👋</h1><p class="lead">A little practice every day makes a difference.</p>
+<section class="stats">
+<div class="stat"><span>Tests completed</span><strong>{{ totals.tests }}</strong></div>
+<div class="stat"><span>Questions answered correctly</span><strong>{{ totals.score }}</strong></div>
+<div class="stat"><span>Overall accuracy</span><strong>{{ percentage }}%</strong></div>
+</section>
+<h2>Start practising</h2><section class="cards">
+<a class="card link-card" href="{{ url_for('practice', category='Aptitude') }}"><div class="icon">🧠</div><h3>Aptitude practice →</h3><p>Numbers, percentages and reasoning.</p></a>
+<a class="card link-card" href="{{ url_for('practice', category='Coding') }}"><div class="icon">💻</div><h3>Coding practice →</h3><p>Python and programming fundamentals.</p></a>
+<a class="card link-card" href="{{ url_for('practice', category='Interview') }}"><div class="icon">🎤</div><h3>Interview practice →</h3><p>Common technical interview questions.</p></a>
+</section>
+<h2>Recent test history</h2>
+{% if results %}<div class="table-wrap"><table><tr><th>Category</th><th>Score</th><th>Date</th></tr>{% for r in results %}<tr><td>{{ r.category }}</td><td>{{ r.score }}/{{ r.total }}</td><td>{{ r.created_at }}</td></tr>{% endfor %}</table></div>{% else %}<p class="muted">No tests yet. Choose a practice category to begin.</p>{% endif %}
+{% endblock %}
